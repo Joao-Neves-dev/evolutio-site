@@ -1,5 +1,14 @@
 /* FORMULÁRIO*/
 
+main{
+    display: flex;
+    justify-content: center;
+}
+
+.container{
+    width: 92vw;
+}
+
 form{
     display: flex;
     flex-direction: column;
@@ -44,7 +53,6 @@ textarea{
     box-sizing: border-box;
     font-size: 15px;
     width:100%;
-  
 }
 
 textarea{
