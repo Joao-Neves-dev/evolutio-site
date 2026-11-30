@@ -24,29 +24,31 @@
         <!-- banner de brinquedos -->
         <section id="banner">
             <div class="carrossel" id="carrossel" tabindex="0" role="region" aria-roledescription="carrossel" aria-label="Destaques da Alvale">
-                <div class="slides">
-                    <!-- SLIDE 1 -->
-                    <div class="slide ativo">
-                        <img src="./assets/img/carrosel/dieCast.jpeg" alt="Brinquedos Alvale">
+                <div class="viewport">
+                    <div class="slides">
+                        <!-- SLIDE 1 -->
+                        <div class="slide ativo">
+                            <img src="./assets/img/carrosel/dieCast.jpeg" alt="...">
+                        </div>
+                        <!-- SLIDE 2 -->
+                        <div class="slide">
+                            <img src="./assets/img/carrosel/sleepBaby.png" alt="Banner 2" loading="lazy">
+                        </div>
+                        <!-- SLIDE 3 -->
+                        <div class="slide">
+                            <img src="./assets/img/carrosel/ponei.png" alt="Banner 3" loading="lazy">
+                        </div>
                     </div>
-                    <!-- SLIDE 2: troque o caminho pela sua imagem -->
-                    <div class="slide">
-                        <img src="./assets/img/carrosel/ponei.png" alt="Banner 2" loading="lazy">
-                    </div>
-                    <!-- SLIDE 3: troque o caminho pela sua imagem -->
-                    <div class="slide">
-                        <img src="./assets/img/carrosel/sleepBaby.png" alt="Banner 3" loading="lazy">
-                    </div>
+
+                    <button type="button" class="seta anterior" aria-label="Imagem anterior">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+                    </button>
+                    <button type="button" class="seta proxima" aria-label="Próxima imagem">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+                    </button>
                 </div>
 
-                <button type="button" class="seta anterior" aria-label="Imagem anterior">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
-                </button>
-                <button type="button" class="seta proxima" aria-label="Próxima imagem">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
-                </button>
-
-                <!-- as bolinhas são criadas pelo JS -->
+                <!-- bolinhas -->
                 <div class="pontos" role="tablist" aria-label="Escolher imagem"></div>
             </div>
         </section>
@@ -105,7 +107,7 @@
             <h3>Redes Sociais</h3>
             <ul>
                 <li><a href="https://www.instagram.com/alvale.brinquedos/" target="_blank"><img src="./assets/icons/instagram.png" alt="" width="15px"> Instagram</a></li>
-                <li><a href="#" target="_blank"><img src="./assets/icons/facebook.png" alt="" width="15px"> Facebook</a></li> <!--Por enquanto estamos sem um link, adicionar após cliente enviar o link-->
+                <li><a href="#" target="_blank"><img src="./assets/icons/facebook.png" alt="" width="15px"> Facebook</a></li>
             </ul>
         </article>
         <article class="contatos alinhamento">
@@ -118,6 +120,7 @@
         </article>
         <p>DESENVOLVIDO POR EVOLUTIO | © TODOS OS DIREITOS RESERVADOS</p>
     </footer>
+
     <script src="./script.js"></script>
 </body>
 </html>

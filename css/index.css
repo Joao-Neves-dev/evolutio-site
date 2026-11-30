@@ -3,9 +3,22 @@ section{
     color: var(--brancoNeve);
 }
 
-/* ===== Carrossel do banner ===== */
+#banner img{
+    width: 100%;
+    border-radius: 30px;
+}
+
 .carrossel{
-    --proporcao: 16 / 7;          /* proporção do banner: ajuste para a proporção das suas imagens */
+    --proporcao: 1584 / 672;      
+    width: 100%;
+}
+.carrossel:focus-visible{
+    outline: 3px solid var(--amareloSol);
+    outline-offset: 6px;
+    border-radius: 30px;
+}
+
+.viewport{
     position: relative;
     width: 100%;
     aspect-ratio: var(--proporcao);
@@ -13,10 +26,6 @@ section{
     border-radius: 30px;
     background-color: var(--azul);
     box-shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.6);
-}
-.carrossel:focus-visible{
-    outline: 3px solid var(--amareloSol);
-    outline-offset: 4px;
 }
 
 .slides,
@@ -37,7 +46,7 @@ section{
     display: block;
     width: 100%;
     height: 100%;
-    object-fit: cover;            /* preenche o banner sem distorcer */
+    object-fit: cover;            
 }
 
 /* setas */
@@ -78,19 +87,12 @@ section{
 .seta.anterior{ left: 16px; }
 .seta.proxima{ right: 16px; }
 
-/* bolinhas */
+/* bolinhas (ficam embaixo da imagem) */
 .pontos{
-    position: absolute;
-    left: 50%;
-    bottom: 16px;
-    transform: translateX(-50%);
-    z-index: 2;
     display: flex;
+    justify-content: center;
     gap: 10px;
-    padding: 8px 14px;
-    border-radius: 99px;
-    background-color: rgba(29, 53, 87, 0.55);
-    backdrop-filter: blur(4px);
+    margin-top: 16px;
 }
 .ponto{
     width: 12px;
@@ -98,9 +100,12 @@ section{
     padding: 0;
     border: none;
     border-radius: 99px;
-    background-color: rgba(249, 255, 247, 0.6);
+    background-color: rgba(249, 255, 247, 0.55);
     cursor: pointer;
     transition: width .3s, background-color .3s;
+}
+.ponto:hover{
+    background-color: var(--brancoNeve);
 }
 .ponto.ativo{
     width: 32px;
@@ -114,7 +119,106 @@ section{
 #icons{
     margin: 30px 0px;
     display: flex;
-    flex-wrap: wrap;          /* ícones quebram de linha em telas menores */
+    justify-content: space-evenly;
+}
+#icons article{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+}
+
+#icons article svg{
+    height: 60px;
+}
+
+#icons article img{
+    height: 60px;
+}
+
+/* parte da "propaganda" para os produtos */
+
+#produtos{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 70vh;
+    position: relative;
+}
+
+#linkProdutos img{
+    height: 50vh;
+    border-radius: 20px;
+    transition: .3s;
+    position: relative;
+}
+
+.meio{
+    position: absolute;
+    top: 7px;
+    z-index: 2;
+}
+
+.direita{
+    transform: rotate(11deg);
+    right: 55px;
+    top: 45px;
+    z-index: 1;
+}
+
+.esquerda{
+    transform: rotate(-11deg);
+    z-index: 1;
+    left: 55px;
+    top: 45px;
+}
+
+.meio:hover{
+    transform: scale(1.05) translateY(-20px);
+}
+
+.esquerda:hover{
+    transform: scale(1.05) translateY(-20px) rotate(-11deg);
+}
+
+.direita:hover{
+    transform: scale(1.05) translateY(-20px) rotate(11deg);
+}
+
+#btn-link{
+    text-align: center;
+}
+
+#link{
+    padding: 35px 30px;
+    border: 1px solid black;
+    border-radius: 10px;
+    background-color: #FFCC00;
+    font-size: 23px;
+}
+
+#link:hover{
+    background-color: #dbb20f;
+    cursor: pointer;
+    transform: scale(1.05);
+    transition: .3s;
+}
+
+section{
+    margin: 0vh 3vh;
+    color: var(--brancoNeve);
+}
+
+#banner img{
+    width: 100%;
+    height: auto;
+    border-radius: 30px;
+}
+
+#icons{
+    margin: 30px 0px;
+    display: flex;
+    flex-wrap: wrap;         
     justify-content: space-evenly;
     gap: 20px;
 }
@@ -140,14 +244,14 @@ section{
     justify-content: center;
     align-items: center;
     height: 70vh;
-    min-height: 380px;        /* evita que as imagens vazem da seção em telas baixas */
+    min-height: 380px;        
     position: relative;
 }
 
 #linkProdutos img{
     height: 50vh;
     min-height: 260px;
-    max-width: 45vw;          /* impede que uma imagem passe da largura da tela */
+    max-width: 45vw;          
     object-fit: cover;
     border-radius: 20px;
     transition: .3s;
@@ -191,7 +295,6 @@ section{
 }
 
 #link{
-    display: inline-block;
     padding: 35px 30px;
     border: 1px solid black;
     border-radius: 10px;
@@ -206,24 +309,20 @@ section{
     transition: .3s;
 }
 
-/* ========== RESPONSIVO ========== */
-
-/* Tablet */
-@media (max-width: 900px){
+@media (max-width: 1100px){
     section{
         margin: 0 2vh;
     }
-    .carrossel{
+    #banner img{
         border-radius: 25px;
     }
-    .seta{
-        width: 42px;
-        height: 42px;
+    .seta {
+        width: 48px;
+        height: 48px;
     }
     #icons{
         margin: 20px 0;
     }
-    #icons article svg,
     #icons article img{
         height: 50px;
     }
@@ -231,8 +330,9 @@ section{
         height: 55vh;
     }
     #linkProdutos img{
-        height: 40vh;
+        height: 32vh;
         min-height: 220px;
+        max-width: 32vw;
     }
     .direita{
         right: 25px;
@@ -240,45 +340,33 @@ section{
     .esquerda{
         left: 25px;
     }
+
+    #link{
+        padding: 25px 20px;
+        border: 1px solid black;
+        border-radius: 10px;
+        background-color: #FFCC00;
+        font-size: 25px;
+    }
+
 }
 
-/* Celular */
 @media (max-width: 600px){
     section{
         margin: 0 10px;
     }
-    .carrossel{
-        --proporcao: 4 / 3;        /* banner mais "alto" no celular para as imagens aparecerem melhor */
+    #banner img{
         border-radius: 20px;
     }
-    .seta{
-        width: 36px;
-        height: 36px;
-    }
-    .seta svg{
-        width: 18px;
-        height: 18px;
-    }
-    .seta.anterior{ left: 8px; }
-    .seta.proxima{ right: 8px; }
-    .pontos{
-        bottom: 10px;
-        gap: 8px;
-        padding: 6px 10px;
-    }
-    .ponto{
-        width: 10px;
-        height: 10px;
-    }
-    .ponto.ativo{
-        width: 24px;
+    .seta {
+        width: 28px;
+        height: 28px;
     }
     #icons{
-        flex-direction: column;   /* um ícone embaixo do outro */
+        flex-direction: column;
         align-items: flex-start;
         padding-left: 10%;
     }
-    #icons article svg,
     #icons article img{
         height: 42px;
     }
@@ -287,9 +375,9 @@ section{
         min-height: 0;
     }
     #linkProdutos img{
-        height: 230px;
+        height: 170px;
         min-height: 0;
-        max-width: 42vw;
+        max-width: 30vw;
         border-radius: 15px;
     }
     .meio{
@@ -303,28 +391,11 @@ section{
         left: 0;
         top: 30px;
     }
-    /* sem hover em telas de toque: remove o efeito que "gruda" ao tocar */
-    .meio:hover,
-    .esquerda:hover,
-    .direita:hover{
-        transform: none;
-    }
-    .esquerda:hover{
-        transform: rotate(-11deg);
-    }
-    .direita:hover{
-        transform: rotate(11deg);
-    }
     #link{
-        display: block;
-        padding: 22px 20px;
-        font-size: 1.1rem;
-        margin: 0 10px;
+        padding: 15px 10px;
+        border: 1px solid black;
+        border-radius: 10px;
+        background-color: #FFCC00;
+        font-size: 20px;
     }
-}
-
-@media (prefers-reduced-motion: reduce){
-    .slide{ transition: none; }
-    .seta,
-    .ponto{ transition: none; }
 }
