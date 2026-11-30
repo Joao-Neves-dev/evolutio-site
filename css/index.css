@@ -296,8 +296,8 @@ section{
 
 #link{
     padding: 35px 30px;
-    border: 1px solid black;
-    border-radius: 10px;
+    border: none;
+    border-radius: 50px;
     background-color: #FFCC00;
     font-size: 23px;
 }
