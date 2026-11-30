@@ -23,7 +23,32 @@
     <main>
         <!-- banner de brinquedos -->
         <section id="banner">
-            <img src="./assets/img/WhatsApp Image 2026-11-18 at 11.01.00.jpeg" alt="">
+            <div class="carrossel" id="carrossel" tabindex="0" role="region" aria-roledescription="carrossel" aria-label="Destaques da Alvale">
+                <div class="slides">
+                    <!-- SLIDE 1 -->
+                    <div class="slide ativo">
+                        <img src="./assets/img/carrosel/dieCast.jpeg" alt="Brinquedos Alvale">
+                    </div>
+                    <!-- SLIDE 2: troque o caminho pela sua imagem -->
+                    <div class="slide">
+                        <img src="./assets/img/carrosel/ponei.png" alt="Banner 2" loading="lazy">
+                    </div>
+                    <!-- SLIDE 3: troque o caminho pela sua imagem -->
+                    <div class="slide">
+                        <img src="./assets/img/carrosel/sleepBaby.png" alt="Banner 3" loading="lazy">
+                    </div>
+                </div>
+
+                <button type="button" class="seta anterior" aria-label="Imagem anterior">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+                </button>
+                <button type="button" class="seta proxima" aria-label="Próxima imagem">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+                </button>
+
+                <!-- as bolinhas são criadas pelo JS -->
+                <div class="pontos" role="tablist" aria-label="Escolher imagem"></div>
+            </div>
         </section>
         <section id="icons">
             <article id="frete" class="icons">
@@ -93,7 +118,6 @@
         </article>
         <p>DESENVOLVIDO POR EVOLUTIO | © TODOS OS DIREITOS RESERVADOS</p>
     </footer>
-
-    <script src="./index.js"></script>
+    <script src="./script.js"></script>
 </body>
 </html>

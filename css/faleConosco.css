@@ -1,85 +1,253 @@
-/* FORMULÁRIO*/
-
 main{
     display: flex;
     justify-content: center;
+    padding: 0 3vh;
 }
 
 .container{
-    width: 92vw;
+    width: 100%;
+    max-width: 680px;
+    margin: 3vh 0;
 }
 
+/* Formulário */
 form{
     display: flex;
     flex-direction: column;
-    align-items: center;
-    max-width: 650px;
-    margin:30px auto;
-    padding: 32px 40px;
-    background: #f4f4f4;
+    gap: 18px;
+    padding: 27px;
+    background-color: var(--brancoNeve);
+    color: #1b1f23;
     border-radius: 30px;
-    box-shadow: 0 6px 16px rgba(0,0,0,.25);
-    
+    box-shadow: 0 20px 50px -20px rgba(29, 53, 87, 0.55);
 }
 
-h1{
-    text-align:center;
-    margin: 0 0 20px;
-    font-size: 32px;
-    font-weight: 500;
-    color: #2b2b3a;
-    font-weight: bold;
+.form-topo{
+    margin-bottom: 6px;
 }
 
+.form-topo h2{
+    position: relative;
+    font-family: var(--fontTitulo);
+    font-weight: 400;
+    font-size: 3rem;
+    line-height: 1.1;
+    color: var(--vermelho);
+    padding-bottom: 16px;
+    margin-bottom: 12px;
+}
+.form-topo h2::after{
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 64px;
+    height: 6px;
+    border-radius: 99px;
+    background-color: var(--amareloSol);
+}
+.form-topo p{
+    font-size: 1.05rem;
+    line-height: 1.6;
+    color: #4a525a;
+}
+
+.campo{
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.linha{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
 
 label{
-    display: block;
-    text-align:left;
-    width: 100%;
-    margin:16px 0 6px;
-    font-size: 18px;
-    font-weight: 400;
-    color: #333;
-    font-weight: bold;
+    font-size: .95rem;
+    font-weight: 700;
+    color: var(--azul);
 }
-
+label small{
+    font-weight: 400;
+    color: #6b737b;
+}
 
 input,
 textarea{
-    padding: 12px;
-    border: 2px solid #ccc;
-    border-radius: 10px;
+    width: 100%;
+    padding: 14px 16px;
     font-family: inherit;
-    box-sizing: border-box;
-    font-size: 15px;
-    width:100%;
+    font-size: 1rem;
+    color: #1b1f23;
+    background-color: #fff;
+    border: 2px solid #d9dee3;
+    border-radius: 14px;
+    transition: border-color .2s, box-shadow .2s;
+}
+input::placeholder,
+textarea::placeholder{
+    color: #9aa2aa;
 }
 
 textarea{
-    min-height: 180px;
-    resize:vertical;
-    border-radius: 20px;
+    min-height: 160px;
+    resize: vertical;
+}
+
+input:focus,
+textarea:focus{
     outline: none;
+    border-color: var(--azulClaro);
+    box-shadow: 0 0 0 4px rgba(69, 123, 157, 0.2);
 }
 
-input:focus, textarea:focus{
-border-color: #e8203a;
-outline: none;
+/* só marca erro depois que a pessoa mexeu no campo */
+input:user-invalid,
+textarea:user-invalid{
+    border-color: var(--vermelho);
 }
 
-button{
-    margin: 20px auto 0;
-    padding: 12px 32px;
-    background-color: #2563eb ;
-    color: white;
+/* Botões */
+.btn{
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 32px;
+    font-family: inherit;
+    font-size: 1.05rem;
+    font-weight: 700;
+    text-decoration: none;
+    color: var(--azul);
+    background-color: var(--amareloSol);
     border: none;
-    border-radius: 8px;
-    font-size: 16px;
-    font-weight: bold;
+    border-radius: 14px;
     cursor: pointer;
-    display: block;
+    box-shadow: 0 10px 20px -10px rgba(0, 0, 0, 0.5);
+    transition: transform .2s, background-color .2s;
+}
+.btn:hover{
+    background-color: #dbb20f;
+    transform: translateY(-2px);
+}
+.btn:focus-visible{
+    outline: 3px solid var(--azul);
+    outline-offset: 3px;
+}
+.btn svg{
+    width: 22px;
+    height: 22px;
+    fill: currentColor;
 }
 
-button:hover{
-    background:#c01a30 ;
+.btn-secundario{
+    background-color: transparent;
+    color: var(--azul);
+    box-shadow: none;
+    border: 2px solid #d9dee3;
+}
+.btn-secundario:hover{
+    background-color: #eef1f4;
+}
+
+.aviso{
+    font-size: .85rem;
+    text-align: center;
+    color: #6b737b;
+}
+
+/* Pop-up de mensagem enviada */
+dialog{
+    margin: auto;
+    width: min(92vw, 440px);
+    padding: 40px 32px 32px;
+    border: none;
+    border-radius: 30px;
+    background-color: var(--brancoNeve);
+    color: #1b1f23;
+    text-align: center;
+    box-shadow: 0 30px 70px -20px rgba(0, 0, 0, 0.6);
+}
+dialog[open]{
+    animation: aparecer .3s ease;
+}
+dialog::backdrop{
+    background-color: rgba(29, 53, 87, 0.65);
+    backdrop-filter: blur(4px);
+}
+
+.popup-icone{
+    width: 84px;
+    height: 84px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    background-color: var(--azulClaro);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.popup-icone svg{
+    width: 44px;
+    height: 44px;
+    fill: none;
+    stroke: #fff;
+    stroke-width: 3.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+dialog h2{
+    font-family: var(--fontTitulo);
+    font-weight: 400;
+    font-size: 2rem;
+    color: var(--vermelho);
+    margin-bottom: 10px;
+}
+dialog p{
+    line-height: 1.6;
+    color: #4a525a;
+    margin-bottom: 24px;
+}
+.popup-botoes{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+@keyframes aparecer{
+    from{ opacity: 0; transform: translateY(16px) scale(.96); }
+    to{   opacity: 1; transform: none; }
+}
+
+/* Responsivo */
+@media (max-width: 600px){
+    main{
+        padding: 0 10px;
+    }
+    .container{
+        margin: 10px 0;
+    }
+    form{
+        border-radius: 20px;
+        gap: 16px;
+    }
+    .linha{
+        grid-template-columns: 1fr;   /* telefone e e-mail um embaixo do outro */
+        gap: 16px;
+    }
+    .btn{
+        width: 100%;
+    }
+    dialog{
+        border-radius: 22px;
+        padding: 32px 22px 24px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce){
+    dialog[open]{ animation: none; }
+    .btn{ transition: none; }
+    .btn:hover{ transform: none; }
 }
