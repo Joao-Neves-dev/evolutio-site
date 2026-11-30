@@ -31,17 +31,26 @@ main hr {
     border-radius: 70px;
 }
 
-.faixa {
-    width: min(100%, 720px);
-    text-align: center;
-    padding: 8px 20px;
-    margin: 20px 0 40px;
-    border-radius: 999px;
+main h2{
+    position: relative;
     font-family: var(--fontTitulo);
-    font-size: 32px;
-    text-shadow: 2px 2px rgba(0, 0, 0, 0.25);
-    background-color: var(--azul);
-    color: whitesmoke;
+    font-weight: 400;
+    font-size: 3em;
+    letter-spacing: .5px;
+    line-height: 1.1;
+    color: var(--vermelho);
+    margin-bottom: 22px;
+    padding-bottom: 16px;
+}
+main h2::after{                    /* barrinha amarela embaixo do título */
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 64px;
+    height: 6px;
+    border-radius: 99px;
+    background-color: var(--amareloSol);
 }
 
 .grid-cards {
@@ -244,10 +253,6 @@ main hr {
 
 /* responsivo */
 @media (max-width: 900px) {
-    .faixa {
-        font-size: 24px;
-    }
-
     .grid-cards {
         grid-template-columns: repeat(2, 1fr);
     }
@@ -263,12 +268,6 @@ main hr {
         border-radius: 30px;
     }
 
-    .faixa {
-        width: 90%;
-        padding: 10px;
-        font-size: 20px;
-    }
-
     .grid-cards {
         grid-template-columns: 1fr;
         gap: 40px;
@@ -281,5 +280,8 @@ main hr {
     header h1 {
         font-size: 32px;
         text-align: center;
+    }
+    main h2{
+        margin-bottom: 16px;
     }
 }
